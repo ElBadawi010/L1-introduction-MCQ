@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam - The Cell</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90" alt="icon"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Clinical Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "The Cell (Biology ch5.pdf)";
+
+    const mcqQuestions = [
+        { 
+            question: "A 45-year-old patient presents with a condition affecting the propulsion of contents within his stomach and intestines. Which type of cell is primarily affected?", 
+            options: ["Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Endocrine cells"], 
+            correct: 2, 
+            explanation: "الـ Smooth muscle هي المسؤولة عن دفع المحتويات (propelling contents) داخل الأعضاء المجوفة زي المعدة والأمعاء والأوعية الدموية. [Slide 2]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Approximately how many cells does the entire human body contain?", 
+            options: ["75 to 100 billion", "75 to 100 trillion", "10 to 50 trillion", "1 to 2 million"], 
+            correct: 1, 
+            explanation: "جسم الإنسان بيحتوي تقريباً على 75 إلى 100 تريليون خلية (75 to 100 trillion cells). [Slide 2]",
+            difficulty: "easy"
+        },
+        { 
+            question: "What is the approximate percentage of proteins in the cell membrane?", 
+            options: ["13%", "3%", "50%", "80%"], 
+            correct: 2, 
+            explanation: "غشاء الخلية (Cell membrane) بيتكون من طبقة دهون مفسفرة (Phospholipids) وبروتينات بتمثل حوالي 50%. [Slide 3]",
+            difficulty: "easy"
+        },
+        { 
+            question: "How are the phospholipids arranged in the cell membrane bilayer?", 
+            options: ["Hydrophobic phosphate facing outside, Hydrophilic fatty acids inside", "Hydrophilic phosphate facing outside, Hydrophobic fatty acids in the interior", "Carbohydrates facing the interior, lipids outside", "Proteins exclusively in the center"], 
+            correct: 1, 
+            explanation: "ترتيب الـ Phospholipids بيكون: الأجزاء المحبة للماء (hydrophilic phosphate) لبرة، والأجزاء الكارهة للماء (hydrophobic fatty acids) لجوة. [Slide 3]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A researcher is studying a membrane that easily allows lipid-soluble substances to pass but prevents water and water-soluble ones. This describes:", 
+            options: ["The cell membrane's semi-permeable nature", "The nuclear envelope", "Active transport exclusively", "Endocytosis"], 
+            correct: 0, 
+            explanation: "غشاء الخلية بيتميز إنه شبه منفذ (Semi-permeable)، يعني بيسمح بمرور المواد اللي بتدوب في الدهون وبيمنع المواد اللي بتدوب في الميه. [Slide 3]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Proteins that extend throughout the entire cell membrane are called:", 
+            options: ["Peripheral proteins", "Integral proteins", "Glycoproteins", "Glycolipids"], 
+            correct: 1, 
+            explanation: "البروتينات اللي بتمتد بطول الغشاء كله (extends throughout) بنسميها الـ Integral proteins. [Slide 3]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following is NOT a listed function of proteins in the cell membrane?", 
+            options: ["Structural support", "Act as ion channels", "Act as pumps for active transport", "Condense to form chromosomes"], 
+            correct: 3, 
+            explanation: "من وظائف بروتينات الغشاء: دعم تركيبي، قنوات للأيونات، مضخات، وإنزيمات. لكن تكوين الكروموسومات دي وظيفة الـ DNA في النواة. [Slide 4, 6]",
+            difficulty: "medium"
+        },
+        { 
+            question: "The clear fluid portion of the cytoplasm where particles are dispersed is called:", 
+            options: ["Cytosol", "Chromatin", "Nucleolus", "Vesicle"], 
+            correct: 0, 
+            explanation: "الجزء السائل الصافي من السيتوبلازم (Clear fluid portion) اللي بتسبح فيه الجزيئات اسمه Cytosol. [Slide 5]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A macrophage engulfs a bacterium. Which organelle, formed from the ER and Golgi, contains the hydrolytic enzymes to digest it?", 
+            options: ["Mitochondrion", "Lysosome", "Nucleolus", "Centriole"], 
+            correct: 1, 
+            explanation: "الـ Lysosomes هي اللي بتحتوي على إنزيمات التحلل (hydrolytic enzymes) اللي بتكسر وتهضم البكتيريا أو المواد اللي الخلية بتبتلعها. [Slide 5]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Which of the following enzymes is NOT explicitly listed as being contained within lysosomes?", 
+            options: ["Proteases", "Lipases", "ATPases", "Nucleases"], 
+            correct: 2, 
+            explanation: "الـ Lysosomes بتحتوي على Proteases, Lipases, Carbohydrases, Nucleases. لكن الـ ATPases لم تُذكر كجزء من إنزيمات التحلل فيها بالمحاضرة. [Slide 5]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Before cell division, chromatin condenses to form:", 
+            options: ["Ribosomes", "Chromosomes", "The nucleolus", "Secretory vesicles"], 
+            correct: 1, 
+            explanation: "الكروماتين (DNA) بيتكثف (condenses) قبل انقسام الخلية عشان يكون الـ Chromosomes. [Slide 6]",
+            difficulty: "easy"
+        },
+        { 
+            question: "The nucleolus is a structure inside the nucleus that is particularly rich in:", 
+            options: ["Phospholipids", "Ribosomal RNA", "Hydrolytic enzymes", "Steroid hormones"], 
+            correct: 1, 
+            explanation: "النوية (Nucleolus) اللي جوة النواة بتكون غنية جداً بالـ Ribosomal RNA. [Slide 6]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A patient has a rare genetic defect affecting the synthesis of lipids and steroids in their cells. Which organelle is most likely malfunctioning?", 
+            options: ["Rough endoplasmic reticulum", "Smooth endoplasmic reticulum", "Golgi apparatus", "Lysosomes"], 
+            correct: 1, 
+            explanation: "الـ Smooth endoplasmic reticulum (الشبكة الإندوبلازمية الملساء) هي المسؤولة عن تصنيع الدهون والستيرويدات (synthesis of lipids and steroids). [Slide 7]",
+            difficulty: "hard"
+        },
+        { 
+            question: "What primarily distinguishes the Rough Endoplasmic Reticulum from the Smooth Endoplasmic Reticulum?", 
+            options: ["Rough ER synthesizes steroids", "Rough ER has ribosomes on its surface", "Rough ER lacks ribosomes entirely", "Rough ER produces ATP"], 
+            correct: 1, 
+            explanation: "الـ Rough ER بتتميز بوجود رايبوسومات على سطحها (Has ribosomes on its surface) ومسؤولة عن تصنيع البروتينات. [Slide 7]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which organelle is responsible for the processing and packaging of proteins into secretory vesicles?", 
+            options: ["Mitochondria", "Nucleolus", "Golgi apparatus", "Cell membrane"], 
+            correct: 2, 
+            explanation: "جهاز جولجي (Golgi apparatus) هو المسؤول عن معالجة وتغليف البروتينات (processing and package of proteins) في حويصلات إفرازية. [Slide 8]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Renal and parietal cells require a large amount of energy for the active transport of ions. Which organelle would you expect to be abundant in these cells?", 
+            options: ["Mitochondria", "Lysosomes", "Smooth ER", "Centrioles"], 
+            correct: 0, 
+            explanation: "عشان الخلايا دي بتحتاج طاقة كبيرة للنقل النشط (active transport)، فبتكون مليانة بـ Mitochondria (مصانع الطاقة). [Slide 8]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Which of the following transport mechanisms moves substances from areas of higher concentration to areas of lower concentration without consuming energy?", 
+            options: ["Primary active transport", "Secondary active transport", "Passive transport", "Endocytosis"], 
+            correct: 2, 
+            explanation: "النقل السلبي (Passive transport) مابيستهلكش طاقة وبينقل المواد من التركيز العالي للواطي. [Slide 10]",
+            difficulty: "easy"
+        },
+        { 
+            question: "The main difference between simple diffusion and facilitated diffusion is that facilitated diffusion:", 
+            options: ["Consumes ATP", "Uses a carrier", "Moves substances against the concentration gradient", "Transports entire bacteria"], 
+            correct: 1, 
+            explanation: "الفرق الأساسي إن الـ Facilitated diffusion بيحتاج شيال (use carrier)، لكن الاتنين مش بيستهلكوا طاقة. [Slide 10]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Steroid hormones are synthesized from cholesterol and pass through the cell membrane via:", 
+            options: ["Simple diffusion", "Facilitated diffusion", "Primary active transport", "Phagocytosis"], 
+            correct: 0, 
+            explanation: "الهرمونات الستيرويدية والأحماض الدهنية والغازات بيحصلها انتقال عبر الغشاء بـ Simple diffusion (بدون شيال ولا طاقة). [Slide 11]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Osmosis is defined as the passive diffusion of water through specific channels known as:", 
+            options: ["Carrier proteins", "Ion pumps", "Aquaporins", "Secretory vesicles"], 
+            correct: 2, 
+            explanation: "انتقال الميه (Osmosis) بيتم من خلال قنوات خاصة للميه اسمها Aquaporins. [Slide 11]",
+            difficulty: "medium"
+        },
+        { 
+            question: "During osmosis, water moves from:", 
+            options: ["Higher concentration of solute to lower concentration of solute", "Lower concentration of solute to higher concentration of solute", "Intracellular fluid to the nucleus", "Areas of high energy to low energy"], 
+            correct: 1, 
+            explanation: "الميه بتتحرك في الأسموزية (Osmosis) من المكان اللي فيه تركيز أملاح أقل (Lower concentration of solute) للمكان اللي فيه تركيز أملاح أعلى. [Slide 11]",
+            difficulty: "hard"
+        },
+        { 
+            question: "A student is analyzing the transport of glucose into intestinal cells. If it occurs without consuming energy but has a maximum rate based on carrier density, it is:", 
+            options: ["Simple diffusion", "Facilitated diffusion", "Exocytosis", "Pinocytosis"], 
+            correct: 1, 
+            explanation: "طالما مفيش طاقة (no energy) ومحكوم بـ carriers، ومثال على ده الجلوكوز، يبقى ده الـ Facilitated diffusion. [Slide 12]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Which transport mechanism consumes energy and always needs a carrier to move substances from lower to higher concentration?", 
+            options: ["Active transport", "Simple diffusion", "Facilitated diffusion", "Osmosis"], 
+            correct: 0, 
+            explanation: "النقل النشط (Active transport) بيستهلك طاقة، محتاج شيال (carrier)، وبينقل ضد التركيز (من واطي لعالي). [Slide 13]",
+            difficulty: "easy"
+        },
+        { 
+            question: "The well-known Na+/K+ pump is a classic example of:", 
+            options: ["Primary active transport", "Secondary active transport", "Facilitated diffusion", "Simple diffusion"], 
+            correct: 0, 
+            explanation: "مضخة الصوديوم والبوتاسيوم (Na+/K+ pump) هي أشهر مثال للـ Primary active transport لأنها بتستهلك طاقة بشكل مباشر. [Slide 14]",
+            difficulty: "easy"
+        },
+        { 
+            question: "How many sodium (Na+) and potassium (K+) atoms are transported by the Na+/K+ pump, and in which direction?", 
+            options: ["2 Na+ from ECF to ICF and 3 K+ from ICF to ECF", "3 Na+ from ICF to ECF and 2 K+ from ECF to ICF", "3 Na+ and 2 K+ both from ICF to ECF", "2 Na+ and 3 K+ both from ECF to ICF"], 
+            correct: 1, 
+            explanation: "المضخة بتطلع 3 ذرات صوديوم لبرة (from ICF to ECF) وتدخل مكانهم ذرتين بوتاسيوم لجوة (from ECF to ICF). [Slide 14]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Secondary active transport where the transported substance moves in the opposite direction of the primary substance is known as:", 
+            options: ["Symport", "Antiport", "Uniport", "Exocytosis"], 
+            correct: 1, 
+            explanation: "لما مادتين يتنقلوا عكس بعض (opposite direction) على نفس الشيال، بنسميه Antiport. [Slide 15]",
+            difficulty: "medium"
+        },
+        { 
+            question: "The secretion of hydrogen by renal cells occurs in the opposite direction to sodium. This is an example of:", 
+            options: ["Secondary active transport (antiport)", "Primary active transport", "Simple diffusion", "Symport"], 
+            correct: 0, 
+            explanation: "إفراز الهيدروجين في خلايا الكلى بيكون عكس حركة الصوديوم، وده مثال ممتاز للـ Secondary active transport (antiport). [Slide 14, 15]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Endocytosis of a substance dissolved in fluid is specifically referred to as:", 
+            options: ["Phagocytosis", "Pinocytosis", "Exocytosis", "Plasmolysis"], 
+            correct: 1, 
+            explanation: "لما الخلية تبتلع مادة دايبة في سائل، العملية دي اسمها شرب الخلية أو Pinocytosis (cell drinking). [Slide 16]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A white blood cell engulfs a large particulate matter (a bacterium). This active vesicular transport process is called:", 
+            options: ["Pinocytosis", "Exocytosis", "Phagocytosis", "Osmosis"], 
+            correct: 2, 
+            explanation: "ابتلاع الخلية لمواد صلبة أو بكتيريا بيسمى بلعمة أو Phagocytosis (cell eating). [Slide 16]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Proteins synthesized within the cell are packed into secretory vesicles and released out of the cell via:", 
+            options: ["Endocytosis", "Exocytosis", "Phagocytosis", "Primary active transport"], 
+            correct: 1, 
+            explanation: "عملية إخراج المواد (زي البروتينات المتغلفة) من الخلية للخارج اسمها الإخراج الخلوي (Exocytosis). [Slide 17]",
+            difficulty: "easy"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
